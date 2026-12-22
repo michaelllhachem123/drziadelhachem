@@ -132,7 +132,7 @@ T={
  {"open":"العيادة مفتوحة الآن حتى {t}","closed":"العيادة مغلقة الآن. تفتح {d} الساعة {t}","today":"اليوم","tomorrow":"غدًا","hol":"اليوم عطلة رسمية. اتصلوا قبل المجيء.","rate":"التقييم"}],
 }
 
-# "How your child grows". Facts come from the WHO, CDC and AAP pages listed in SOURCES. Dr. Ziad reads every change first.
+# "How your child grows". Facts come from the WHO, CDC and AAP pages listed in SOURCES. Dr. Ziad has not reviewed them yet: never write that he did.
 # h = [girls, boys], WHO median height in cm
 STAGES=[
  {"id":"newborn","h":[49,50],
@@ -233,9 +233,9 @@ T.update({
 'n.growth':["Growth","Croissance","النمو"],
 'gr.h':["How your child grows","Comment grandit votre enfant","كيف ينمو طفلكم"],
 'gr.p':["Eight ages, from birth to fifteen years: what most children do, and what helps them.","Huit âges, de la naissance à quinze ans : ce que font la plupart des enfants, et ce qui les aide.","ثماني محطات، من الولادة إلى خمس عشرة سنة: ما يفعله معظم الأطفال، وما يساعدهم."],
-'gr.pace':["Every child has their own pace. This is what is usual at each age, not a test. If something worries you, or your child stops doing something they used to do, don't wait: call the clinic.",
- "Chaque enfant a son rythme. Voici ce qui est habituel à chaque âge, ce n'est pas un examen. Si quelque chose vous inquiète, ou si votre enfant ne fait plus ce qu'il savait faire, n'attendez pas : appelez la clinique.",
- "لكل طفل إيقاعه. هذا هو المعتاد في كل عمر، وليس امتحانًا. إذا أقلقكم شيء، أو توقّف طفلكم عن أمر كان يفعله، فلا تنتظروا: اتصلوا بالعيادة."],
+'gr.pace':["This is general guidance and doesn't replace a visit. Every child has their own pace, so it shows what is usual at each age, not a test. If something worries you, or your child stops doing something they used to do, don't wait: call the clinic.",
+ "Ces informations sont générales et ne remplacent pas une consultation. Chaque enfant a son rythme : voici ce qui est habituel à chaque âge, ce n'est pas un examen. Si quelque chose vous inquiète, ou si votre enfant ne fait plus ce qu'il savait faire, n'attendez pas : appelez la clinique.",
+ "هذه معلومات عامة ولا تغني عن زيارة الطبيب. لكل طفل إيقاعه، وهذا هو المعتاد في كل عمر، وليس امتحانًا. إذا أقلقكم شيء، أو توقّف طفلكم عن أمر كان يفعله، فلا تنتظروا: اتصلوا بالعيادة."],
 'gr.see':["What most children do","Ce que font la plupart des enfants","ما يفعله معظم الأطفال"],
 'gr.do':["What helps","Ce qui aide","ما يساعد"],
 'gr.k':[["Food","Sleep","Play","Safety"],["Repas","Sommeil","Jeu","Sécurité"],["الطعام","النوم","اللعب","السلامة"]],
@@ -249,7 +249,7 @@ T.update({
 'gr.more':["See all eight ages","Voir les huit âges","اكتشفوا المحطات الثماني"],
 'gr.fig':["Picture of a child at the age you choose","Image d'un enfant à l'âge choisi","صورة طفل في العمر الذي تختارونه"],
 'ck.h':["When to come for a check-up","Quand venir pour un contrôle","متى تأتون للفحص الدوري"],
-'ck.p':["The visits recommended by the American Academy of Pediatrics. Dr. Ziad may suggest other dates for your child, and will tell you which vaccines are due.","Les visites recommandées par l'Académie américaine de pédiatrie. Le Dr Ziad peut proposer d'autres dates pour votre enfant et vous dira quels vaccins sont à faire.","الزيارات التي توصي بها الأكاديمية الأميركية لطب الأطفال. قد يقترح الدكتور زياد مواعيد أخرى لطفلكم، وسيخبركم باللقاحات المطلوبة."],
+'ck.p':["The visits recommended by the American Academy of Pediatrics. Your child may need other dates. Ask at each visit which vaccines are due.","Les visites recommandées par l'Académie américaine de pédiatrie. D'autres dates peuvent convenir à votre enfant. Demandez à chaque visite quels vaccins sont à faire.","الزيارات التي توصي بها الأكاديمية الأميركية لطب الأطفال. قد يحتاج طفلكم إلى مواعيد أخرى. اسألوا في كل زيارة عن اللقاحات المطلوبة."],
 'ck.r':[[["First year","First week, then at 1, 2, 4, 6, 9 and 12 months"],["Second and third year","At 15, 18, 24 and 30 months"],["From 3 years","Once a year, through the teenage years"]],
  [["Première année","La première semaine, puis à 1, 2, 4, 6, 9 et 12 mois"],["Deuxième et troisième année","À 15, 18, 24 et 30 mois"],["À partir de 3 ans","Une fois par an, jusqu'à la fin de l'adolescence"]],
  [["السنة الأولى","في الأسبوع الأول، ثم في عمر 1 و2 و4 و6 و9 و12 شهرًا"],["السنتان الثانية والثالثة","في عمر 15 و18 و24 و30 شهرًا"],["ابتداءً من 3 سنوات","مرة في السنة، طوال سنوات المراهقة"]]],

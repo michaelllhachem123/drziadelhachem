@@ -106,8 +106,9 @@ svg{display:block;max-width:100%}
 .meet{overflow:hidden}
 .meet .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:end}
 .meet img{display:block;width:100%;height:auto;border-radius:12px 12px 0 0;margin-top:56px}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
-.gal img{display:block;width:100%;height:auto;border-radius:12px;background:var(--y)}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:36px}
+.gal img{display:block;width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--y)}
+.gal img:first-child{grid-area:span 2/span 2}
 .meet .say{padding-block:clamp(44px,6vw,84px);align-self:center;display:grid;gap:18px;justify-items:start}
 .meet .say p{font-size:1.15rem;max-width:36em}
 .ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:36px}
@@ -156,11 +157,11 @@ svg{display:block;max-width:100%}
  .brand svg{width:38px;height:38px}
  .lang{gap:0}.lang a{min-width:40px}
  .hero .in{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:0}
- .hero .say{padding:36px 20px 0;gap:18px}
+ .hero .say{padding:36px 20px 0;padding-inline-end:32px;gap:18px}
  .kids{margin-top:34px}.kids text{font-size:36px}
  .fever .in,.meet .in,.find .in,.top .in,.post .in,.hosp,.foot .in{grid-template-columns:minmax(0,1fr)}
  .find .say,.top .say{padding-bottom:0}.top .say:only-child{padding-bottom:44px}
- .meet .say{padding-bottom:0}.meet img{margin-top:0}.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .meet .say{padding-bottom:0}.meet img{margin-top:0}.gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .photo{margin:0;padding-top:8px;width:min(82%,340px)}
  .bldg{margin-inline:0;width:min(100%,430px)}
  .people{margin-inline:0;width:min(74%,320px);margin-top:4px}

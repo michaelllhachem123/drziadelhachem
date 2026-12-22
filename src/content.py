@@ -227,7 +227,6 @@ T.update({
 'gr.tall1':["Girls and boys about {g} cm","Filles et garçons environ {g} cm","الفتيات والفتيان نحو {g} سم"],
 'gr.half':["Middle height for this age. Half of children are taller, half are shorter.","Taille médiane à cet âge. La moitié des enfants sont plus grands, l'autre moitié plus petits.","الطول الوسطي في هذا العمر. نصف الأطفال أطول منه ونصفهم أقصر."],
 'gr.age':["Your child's age","L'âge de votre enfant","عمر طفلكم"],
-'gr.turn':["Drag to turn","Glissez pour tourner","اسحبوا للتدوير"],
 'gr.more':["See all seven ages","Voir les sept âges","اكتشفوا المحطات السبع"],
 'gr.fig':["3D figure of a child that grows with the age you choose","Figure 3D d'un enfant qui grandit selon l'âge choisi","مجسّم ثلاثي الأبعاد لطفل يكبر مع العمر الذي تختارونه"],
 'ck.h':["When to come for a check-up","Quand venir pour un contrôle","متى تأتون للفحص الدوري"],

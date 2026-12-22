@@ -331,7 +331,7 @@ void main(){
     new ResizeObserver(wake).observe(cv);
     var x0 = 0, lx = 0;
     cv.addEventListener("pointerdown", function (e) { dragging = true; x0 = lx = e.clientX; yv = 0; cv.setPointerCapture(e.pointerId); touched = performance.now(); wake(); });
-    cv.addEventListener("pointermove", function (e) { if (!dragging) return; var m = (e.clientX - lx) * .011; lx = e.clientX; yaw -= m; yv = -m * 40; touched = performance.now(); wake(); });
+    cv.addEventListener("pointermove", function (e) { if (!dragging) return; var m = (e.clientX - lx) * .011; lx = e.clientX; yaw -= m; yv = Math.max(-2.5, Math.min(2.5, -m * 30)); touched = performance.now(); wake(); });
     ["pointerup", "pointercancel"].forEach(function (n) { cv.addEventListener(n, function () { dragging = false; if (still.matches) yv = 0; wake(); }); });
     cv.addEventListener("webglcontextlost", function () { cv.classList.remove("on"); seen = false; });
     return api;

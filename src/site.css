@@ -54,6 +54,9 @@ img{display:block;max-width:100%}
 .view{position:relative;display:block;width:100%}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:pan-y;cursor:grab}
 .view canvas:active{cursor:grabbing}
+.sex{position:absolute;z-index:2;inset-inline-start:0;top:14px;display:flex;padding:3px;border-radius:999px;background:#0b2a3b8c}
+.sex button{min-height:40px;padding:4px 18px;border:0;border-radius:999px;background:none;color:#E4EEF2;font:400 1rem var(--body);cursor:pointer}
+.sex [aria-pressed=true]{background:#E7EFF1;color:#12303F;font-weight:500}
 .view canvas.on{opacity:1}.view:has(canvas.on) img{visibility:hidden}
 .view img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .dial{position:relative;display:grid;gap:2px}
@@ -130,16 +133,25 @@ img{display:block;max-width:100%}
 .top .say:only-child{grid-column:1/-1}
 .top .say p{font-size:1.14rem;max-width:36em}
 .top.deep .say p{color:#E4EEF2}
-.photo{width:min(100%,400px);margin-inline-start:auto}
-.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:44px}
-.gal span{overflow:hidden;border-radius:12px;background:var(--line)}
-.gal span:first-child{grid-area:span 2/span 2}
-.gal img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover}
+.photo{width:min(100%,400px);margin-inline-start:auto}.photo img{aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
+/* clinic photos that move by themselves */
+.cars{overflow:hidden}
+.carh{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
+.ctl{display:flex;gap:8px}
+.ctl button{width:46px;height:46px;border-radius:50%;border:1px solid #7D97A3;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+.ctl button:hover{background:var(--mist)}
+.ctl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1}
+[dir=rtl] .ctl :is([data-prev],[data-next]) svg{transform:scaleX(-1)}
+.car [data-play] svg:first-child{display:none}.car[data-on] [data-play] svg:first-child{display:block}.car[data-on] [data-play] svg:last-child{display:none}
+.track{--pad:max(22px,calc((100vw - 1200px)/2 + 22px));display:flex;gap:16px;margin-top:36px;padding-inline:var(--pad);scroll-padding-inline:var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track li{flex:0 0 clamp(210px,24vw,310px);scroll-snap-align:start;border-radius:14px;overflow:hidden;background:var(--line)}
+.track img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.hospl{display:grid;gap:14px;align-content:start}.hospl li{font:500 1.42rem/1.4 var(--head);padding-block:14px;border-top:1px solid var(--line);color:var(--sea)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px}
 .ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 56px;margin-top:44px}
 .ex div{border-top:1px solid #4F7F94;padding-top:20px}
 .ex h3{font-size:1.7rem}.ex p{margin-top:8px;color:#E4EEF2}
-.hosp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px 56px}
-.hosp p{font-size:1.2rem;max-width:32em}
 .jump{display:grid}
 .jump a{display:flex;align-items:center;min-height:44px}
 .post .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 72px;align-items:start}
@@ -201,13 +213,15 @@ img{display:block;max-width:100%}
  .nav::-webkit-scrollbar{display:none}
  .nav a{font-size:.92rem;letter-spacing:-.01em}
  .brand{gap:10px}.brand svg{width:38px;height:38px}.brand b{font-size:1.12rem;white-space:nowrap}.lang a{min-width:34px}
- .hero .in,.meet .in,.fever .in,.find .in,.top .in,.post .in,.hosp,.foot .in{grid-template-columns:minmax(0,1fr)}
+ .hero .in,.meet .in,.fever .in,.find .in,.top .in,.post .in,.foot .in{grid-template-columns:minmax(0,1fr)}
  .hero .in{gap:0;padding-block:0 28px}
  .hero .say{padding-block:32px 0;gap:18px}
  .hero .view{height:min(52vh,430px)}
  .photo{margin:0}
  .sv,.ex{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
- .gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .track{gap:10px;margin-top:24px}.track li{flex-basis:66vw;max-width:300px}
+ .sex{top:8px}.sex button{padding:4px 14px;font-size:.94rem}
  .bldg{margin-inline:0;width:min(100%,380px)}
  .src ul{columns:1}
  .has-grow .head{position:static}
@@ -235,9 +249,8 @@ img{display:block;max-width:100%}
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
  @view-transition{navigation:auto}
- .btn,.nav a::after,.gal img{transition:background-color .2s,transform .35s cubic-bezier(.2,.7,.2,1)}
+ .btn,.nav a::after{transition:background-color .2s,transform .35s cubic-bezier(.2,.7,.2,1)}
  .btn:active{transform:scale(.97)}
- .gal span:hover img{transform:scale(1.045)}
  .now[data-open="1"]::before{animation:beat 2.4s ease-out 3}
  @keyframes beat{0%{box-shadow:0 0 0 0 #3fb27f99}70%,100%{box-shadow:0 0 0 10px #3fb27f00}}
  /* only once, and only when it comes into view */

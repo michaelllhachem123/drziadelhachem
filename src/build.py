@@ -16,7 +16,8 @@ PAGES=["index","about","growth","updates","contact","feedback"]; NAVK=["n.home",
 MAP="https://www.google.com/maps?q=34.120250,35.653222"
 DAYS=["Mo","Tu","We","Th","Fr"]
 # Clinic photos on the About page, in this order: assets/photos/<name>.webp, 3 by 4, no patient papers in view
-GALLERY=["13","17","9","4","21","5","2","3","12","23","6","15","11","7","19","8","10","18","1","20","14"]  # the first one shows double size; 21 photos fill every row
+HOMEPICS=["26","30","5","29","17","34","31","2","24","13","27","4","28","33"]  # a few of them on the home page
+GALLERY=["13","30","17","26","9","29","4","21","34","5","24","2","25","3","31","12","9","4","21","5","2","3","12","23","28","6","32","15","27","11","7","33","19","8","10","18","1","20","14"]
 PHOTO=os.path.exists(f"{ROOT}/assets/dr-ziad.jpg")
 e=html.escape
 
@@ -46,7 +47,7 @@ def page(l,p,title,desc,body):
            "address":{"@type":"PostalAddress","streetAddress":"Centre Matignon, 4th floor","addressLocality":"Jbeil","addressCountry":"LB"},
            "geo":{"@type":"GeoCoordinates","latitude":34.120250,"longitude":35.653222},"openingHours":["Mo,We,Fr 15:00-20:00","Tu,Th 10:00-14:00"],"availableLanguage":["en","fr","ar"]}
         ld=f'<script type="application/ld+json">{json.dumps(d,ensure_ascii=False)}</script>'
-    grow=f'<script type="application/json" id="g">{json.dumps([[k["age"][l],k["line"][l]] for k in STAGES],ensure_ascii=False)}</script>\n<script src="/js/grow.js?v={V}" defer></script>' if p in("index","growth") else ""
+    grow=f'<script type="application/json" id="g">{json.dumps(dict(ages=[[k["age"][l],k["line"][l]] for k in STAGES],h=[k["h"] for k in STAGES],cm=t("gr.cm"),lying=t("gr.lying")),ensure_ascii=False)}</script>\n<script src="/js/grow.js?v={V}" defer></script>' if p in("index","growth") else ""
     out=f'''<!doctype html>
 <html lang="{L}" dir="{"rtl" if rtl else "ltr"}">
 <head>
@@ -106,27 +107,35 @@ def acts(t,second=True): return f'<div class="acts"><a class="btn" href="tel:+96
 
 def ages(l,tag): # the seven ages under the figure
     return '<div class="ages">'+"".join((f'<button type="button" aria-label="{e(k["age"][l])}">' if tag=="button" else f'<a href="#{k["id"]}" aria-label="{e(k["age"][l])}">')+f'<b>{k["n"]}</b>{e(k["u"][l])}</{tag}>' for k in STAGES)+"</div>"
-def view(t,i): return f'<div class="view"><img src="/assets/grow/{i}.webp" width="640" height="640" alt="{e(t("gr.fig"))}"><canvas aria-hidden="true"></canvas></div>'
+def view(t,i): return f'<div class="view"><img src="/assets/grow/b{i*8:02d}.webp" width="640" height="860" alt="{e(t("gr.fig"))}"><canvas aria-hidden="true"></canvas></div>'
+def sexes(t): return f'<div class="sex" role="group" aria-label="{e(t("gr.sex"))}">'+"".join(f'<button type="button" data-sex="{k}" aria-pressed="{"true" if k=="b" else "false"}">{e(t("gr."+k))}</button>' for k in "bg")+"</div>"
+IC=lambda p:f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg>'
+def carousel(t,pics,h2):
+    return f'''<div class="car" data-car><div class="in carh"><h2>{e(h2)}</h2><div class="ctl"><button type="button" data-prev aria-label="{e(t("cr.prev"))}">{IC("M15 5l-7 7 7 7")}</button><button type="button" data-play aria-label="{e(t("cr.stop"))}" data-stop="{e(t("cr.stop"))}" data-go="{e(t("cr.go"))}">{IC("M9 5v14M15 5v14")}{IC("M8 5l11 7-11 7z")}</button><button type="button" data-next aria-label="{e(t("cr.next"))}">{IC("M9 5l7 7-7 7")}</button></div></div>
+<ul class="track" tabindex="0" aria-label="{e(h2)}">{"".join(f'<li><img src="/assets/photos/{i}.webp" width="660" height="880" {"" if n<4 else 'loading="lazy" '}alt="{e(t("gl.alt"))}" draggable="false"></li>' for n,i in enumerate(pics))}</ul></div>'''
+def hosp(t,l): return f'<div class="hospl"><h2>{e(t("hs.h"))}</h2><p>{e(t("hs.p"))}</p><ul>'+"".join(f"<li>{e(x)}</li>" for x in T["hs.l"][l])+"</ul></div>"
 def tall(t,k):
     g,b=k["h"]; return e(t("gr.tall1").format(g=g) if g==b else t("gr.tall").format(g=g,b=b))
 
 for l in range(3):
     t=lambda k,l=l:T[k][l]
     rtl=l==2; name=t("name"); desc=t("d.index")
-    pic=f'<div class="pic photo"><img src="/assets/dr-ziad.jpg" width="624" height="728" alt="{e(name)}"></div>' if PHOTO else f'<div class="pic"><img src="/assets/photos/desk.webp" width="1050" height="508" alt="{e(t("gl.alt"))}"></div>'
+    port=f'<div class="pic photo"><img src="/assets/dr-ziad.jpg" width="904" height="1356" loading="lazy" alt="{e(name)}"></div>'
+    pic=port.replace(' loading="lazy"',"") if PHOTO else f'<div class="pic"><img src="/assets/photos/desk.webp" width="1050" height="508" alt="{e(t("gl.alt"))}"></div>'
     page(l,"index",f'{name} | {t("role")}',desc,
       f'''<section class="hero"><div class="in"><div class="say"><h1>{e(t("h1"))}</h1><p>{e(t("lead"))}</p>{acts(t)}<p class="now">{e(t("hr.static"))}</p></div>
-<div class="stage" data-grow="hero">{view(t,3)}<div class="dial" hidden><input type="range" min="0" max="6" step=".01" value="3" aria-label="{e(t("gr.age"))}">{ages(l,"button")}</div><p class="cap"></p><a class="txt" href="{href(l,"growth")}">{e(t("gr.more"))}</a></div></div></section>'''
+<div class="stage" data-grow="hero">{sexes(t)}{view(t,4)}<div class="dial" hidden><input type="range" min="0" max="6" step=".01" value="3" aria-label="{e(t("gr.age"))}">{ages(l,"button")}</div><p class="cap"></p><a class="txt" href="{href(l,"growth")}">{e(t("gr.more"))}</a></div></div></section>'''
       +who(t)
-      +f'<section class="band meet mist"><div class="in"><div class="say"><h2>{e(t("mt.h"))}</h2><p>{e(t("ab.p1"))}</p><p>{e(t("ab.p2"))}</p><a class="btn" href="{href(l,"about")}">{e(t("mt.more"))}</a></div><div class="pic"><img src="/assets/photos/2.webp" width="660" height="880" loading="lazy" alt="{e(t("gl.alt"))}"></div></div></section>'
+      +f'<section class="band meet mist"><div class="in"><div class="say"><h2>{e(t("mt.h"))}</h2><p>{e(t("ab.p1"))}</p><p>{e(t("ab.p2"))}</p><a class="btn" href="{href(l,"about")}">{e(t("mt.more"))}</a></div>{port}</div></section>'
+      +f'<section class="band cars">{carousel(t,HOMEPICS,t("gl.h"))}</section>'
       +f'<section class="band fever"><div class="in"><div><h2>{e(t("fv.h"))}</h2><p>{e(t("fv.p"))}</p><p><a class="txt" href="{href(l,"updates")}">{e(t("fv.more"))}</a></p></div><div>{when(T["fv.l"][l])}<p class="red">{e(t("tp.140"))}</p></div></div></section>'
       +hours(t,l)+services(t,l)+find(t,rtl,"mist"))
     page(l,"about",f'{t("ab.t")}',t("ab.p1"),
       f'<section class="top mist"><div class="in"><div class="say"><h1>{e(name)}</h1><p>{e(t("ab.p1"))}</p><p>{e(t("ab.p2"))}</p>{acts(t,False)}</div>{pic}</div></section>'
       +f'<section class="band deep"><div class="in"><h2>{e(t("ex.h"))}</h2><div class="ex">'+"".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a,b in T["ex"][l])+"</div></div></section>"
-      +f'<section class="band"><div class="in"><h2>{e(t("gl.h"))}</h2><div class="gal">'+"".join(f'<span><img src="/assets/photos/{i}.webp" width="660" height="880" loading="lazy" alt="{e(t("gl.alt"))}"></span>' for i in GALLERY)+"</div></div></section>"
+      +f'<section class="band cars">{carousel(t,GALLERY,t("gl.h"))}</section>'
       +services(t,l,"mist")
-      +f'<section class="band"><div class="in hosp"><h2>{e(t("hs.h"))}</h2><p>{e(t("hs.p"))}</p></div></section>')
+      +f'<section class="band"><div class="in">{hosp(t,l)}</div></section>')
     arts=""
     for k in STAGES:
         labels=list(T["gr.k"][l]); 
@@ -137,7 +146,7 @@ for l in range(3):
 <p class="tall"><b>{tall(t,k)}</b>{e(t("gr.half"))}</p></article>'''
     page(l,"growth",f'{t("gr.h")} | {name}',t("gr.p"),
       f'<section class="top deep"><div class="in"><h1>{e(t("gr.h"))}</h1><div class="say"><p>{e(t("gr.p"))}</p><p>{e(t("gr.pace"))}</p></div></div></section>'
-      +f'<div class="grow"><div class="stage" data-grow="ages">{view(t,0)}<nav aria-label="{e(t("gr.age"))}">{ages(l,"a")}</nav><p class="turn">{e(t("gr.turn"))}</p></div><div>{arts}</div></div>'
+      +f'<div class="grow"><div class="stage" data-grow="ages">{sexes(t)}{view(t,0)}<nav aria-label="{e(t("gr.age"))}">{ages(l,"a")}</nav><p class="turn">{e(t("gr.turn"))}</p></div><div>{arts}</div></div>'
       +f'<section class="band mist"><div class="in"><h2>{e(t("ck.h"))}</h2><p class="lede">{e(t("ck.p"))}</p><ul class="ck">'+"".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a,b in T["ck.r"][l])+f'</ul><div class="acts" style="margin-top:36px"><a class="btn" href="tel:+96170338272">{e(t("call"))}</a></div></div></section>'
       +f'<section class="band src"><div class="in"><h2>{e(t("src.h"))}</h2><p>{e(t("src.p"))}</p><ul lang="en" dir="ltr">'+"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(x)}</a></li>' for x,u in SOURCES)+"</ul></div></section>")
     posts=T["posts"][l]; body=""
@@ -151,7 +160,7 @@ for l in range(3):
     page(l,"contact",f'{t("ct.h")} | {name}',desc,
       f'<section class="top deep"><div class="in"><div class="say"><h1>{e(t("ct.h"))}</h1><p class="now">{e(t("hr.static"))}</p>{acts(t)}</div></div></section>'
       +who(t)+hours(t,l)+find(t,rtl)
-      +f'<section class="band"><div class="in hosp"><h2>{e(t("hs.h"))}</h2><p>{e(t("hs.p"))}</p><h2>{e(t("ct.mail"))}</h2><p><a href="mailto:ziadelhashem@hotmail.com"><bdi dir="ltr">ziadelhashem@hotmail.com</bdi></a></p></div></section>')
+      +f'<section class="band"><div class="in two">{hosp(t,l)}<div class="hospl"><h2>{e(t("ct.mail"))}</h2><p><a href="mailto:ziadelhashem@hotmail.com"><bdi dir="ltr">ziadelhashem@hotmail.com</bdi></a></p></div></div></section>')
     star=lambda i:f'<label><input type="radio" name="rating" value="{i}" id="r{i}" aria-label="{i} / 5" aria-describedby="e1">{art.STAR}<b>{i}</b></label>'
     page(l,"feedback",f'{t("fb.h")} | {name}',t("fb.p"),
       f'<section class="top mist"><div class="in"><h1>{e(t("fb.h"))}</h1><div class="say"><p>{e(t("fb.p"))}</p></div></div></section>'

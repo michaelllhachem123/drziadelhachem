@@ -37,7 +37,7 @@
     var s = view(k / STEP) / V, H = h * s, W = H * FW / FH, y0 = h * (1 - GROUND); mx.globalAlpha = alpha; mx.drawImage(p, w / 2 - W / 2, y0 - H * (1 - GROUND), W, H);
   }
   function meter(w, h, V, cm, d) {
-    var g = h * (1 - GROUND), px = h / V / 100, bw = Math.max(46, Math.min(66, h * .10)) * 1, fw = h * FW / FH, x = Math.min(w - bw - 4 * d, w / 2 + fw * .47), top = 0, c, y, L;
+    var g = h * (1 - GROUND), px = h / V / 100, bw = Math.max(46 * d, Math.min(66 * d, h * .10)), hy = g - cm * px, ty = Math.max(4 * d, hy - 35 * d), fw = h * FW / FH, x = Math.min(w - bw - 4 * d, w / 2 + fw * .47), top = 0, c, y, L;
     if (rtl) x = w - x - bw;
     ctx.fillStyle = "rgba(231,239,241,.13)"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, -20, bw, g + 20, 6 * d); else ctx.rect(x, 0, bw, g); ctx.fill();
     ctx.textBaseline = "middle"; ctx.textAlign = rtl ? "right" : "left"; ctx.font = "400 " + Math.round(12.5 * d) + "px Readex,Arial,sans-serif";
@@ -45,7 +45,7 @@
     for (c = 0; c * px < g + 10; c++) {
       if (!fine && c % 5) continue; y = g - c * px; L = c % 10 === 0 ? .42 : c % 5 === 0 ? .30 : .17;
       ctx.fillStyle = c % 10 === 0 ? "#E7EFF1" : "rgba(231,239,241,.55)"; ctx.fillRect(rtl ? x + bw - bw * L : x, y - d * .6, bw * L, d * 1.2);
-      if (c % big === 0 && c) ctx.fillText(c, rtl ? x + bw * .50 : x + bw * .50, y);
+      if (c % big === 0 && c && (y < ty - 9 * d || y > Math.max(hy, ty + 30 * d) + 9 * d)) ctx.fillText(c, rtl ? x + bw * .50 : x + bw * .50, y);
     }
     return { x: x, bw: bw, y: g - cm * px, g: g };
   }
@@ -57,7 +57,7 @@
     var t = cm + " " + T.cm, s = lying > .02 ? T.lying : ""; ctx.font = "500 " + Math.round(17 * d) + "px Messiri,Readex,sans-serif"; var tw = ctx.measureText(t).width + 20 * d, th = 30 * d, x = rtl ? m.x + m.bw - 2 * d : m.x + m.bw - tw + 2 * d;
     x = Math.max(4 * d, Math.min(w - tw - 4 * d, x)); var y = Math.max(4 * d, m.y - th - 5 * d);
     ctx.fillStyle = "#EFB02E"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, tw, th, th / 2); else ctx.rect(x, y, tw, th); ctx.fill(); ctx.fillStyle = "#12303F"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(t, x + tw / 2, y + th / 2 + d);
-    if (s) { ctx.globalAlpha = Math.min(1, lying); ctx.font = "400 " + Math.round(13 * d) + "px Readex,Arial,sans-serif"; ctx.fillStyle = "#E7EFF1"; ctx.textAlign = rtl ? "left" : "right"; ctx.fillText(s, rtl ? x + tw + 8 * d : x - 8 * d, y + th / 2); ctx.globalAlpha = 1; }
+    if (s) { ctx.globalAlpha = Math.min(1, lying); ctx.font = "400 " + Math.round(13 * d) + "px Readex,Arial,sans-serif"; ctx.fillStyle = "#E7EFF1"; ctx.textAlign = rtl ? "left" : "right"; var nar = w < 560 * d; ctx.fillText(s, rtl ? x + tw + 8 * d : x - 8 * d, nar ? Math.max(m.y, y + th) + 16 * d : y + th / 2); ctx.globalAlpha = 1; }
   }
   function draw() {
     var d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (!w || !h) return false;

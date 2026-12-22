@@ -107,7 +107,7 @@ def acts(t,second=True): return f'<div class="acts"><a class="btn" href="tel:+96
 
 def ages(l,tag): # the seven ages under the figure
     return '<div class="ages">'+"".join((f'<button type="button" aria-label="{e(k["age"][l])}">' if tag=="button" else f'<a href="#{k["id"]}" aria-label="{e(k["age"][l])}">')+f'<b>{k["n"]}</b>{e(k["u"][l])}</{tag}>' for k in STAGES)+"</div>"
-def view(t,i): return f'<div class="view"><img src="/assets/grow/b{i*8:02d}.webp" width="640" height="860" alt="{e(t("gr.fig"))}"><canvas aria-hidden="true"></canvas></div>'
+def view(t,i): return f'<div class="view"><img src="/assets/grow/boy-{i+1}.webp" width="640" height="860" alt="{e(t("gr.fig"))}"><canvas aria-hidden="true"></canvas></div>'
 def sexes(t): return f'<div class="sex" role="group" aria-label="{e(t("gr.sex"))}">'+"".join(f'<button type="button" data-sex="{k}" aria-pressed="{"true" if k=="b" else "false"}">{e(t("gr."+k))}</button>' for k in "bg")+"</div>"
 IC=lambda p:f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg>'
 def carousel(t,pics,h2):
@@ -124,7 +124,7 @@ for l in range(3):
     pic=port.replace(' loading="lazy"',"") if PHOTO else f'<div class="pic"><img src="/assets/photos/desk.webp" width="1050" height="508" alt="{e(t("gl.alt"))}"></div>'
     page(l,"index",f'{name} | {t("role")}',desc,
       f'''<section class="hero"><div class="in"><div class="say"><h1>{e(t("h1"))}</h1><p>{e(t("lead"))}</p>{acts(t)}<p class="now">{e(t("hr.static"))}</p></div>
-<div class="stage" data-grow="hero">{sexes(t)}{view(t,4)}<div class="dial" hidden><input type="range" min="0" max="6" step=".01" value="3" aria-label="{e(t("gr.age"))}">{ages(l,"button")}</div><p class="cap"></p><a class="txt" href="{href(l,"growth")}">{e(t("gr.more"))}</a></div></div></section>'''
+<div class="stage" data-grow="hero">{sexes(t)}{view(t,0)}<div class="dial" hidden><input type="range" min="0" max="6" step=".01" value="0" aria-label="{e(t("gr.age"))}">{ages(l,"button")}</div><p class="cap"></p><a class="txt" href="{href(l,"growth")}">{e(t("gr.more"))}</a></div></div></section>'''
       +who(t)
       +f'<section class="band meet mist"><div class="in"><div class="say"><h2>{e(t("mt.h"))}</h2><p>{e(t("ab.p1"))}</p><p>{e(t("ab.p2"))}</p><a class="btn" href="{href(l,"about")}">{e(t("mt.more"))}</a></div>{port}</div></section>'
       +f'<section class="band cars">{carousel(t,HOMEPICS,t("gl.h"))}</section>'
@@ -146,7 +146,7 @@ for l in range(3):
 <p class="tall"><b>{tall(t,k)}</b>{e(t("gr.half"))}</p></article>'''
     page(l,"growth",f'{t("gr.h")} | {name}',t("gr.p"),
       f'<section class="top deep"><div class="in"><h1>{e(t("gr.h"))}</h1><div class="say"><p>{e(t("gr.p"))}</p><p>{e(t("gr.pace"))}</p></div></div></section>'
-      +f'<div class="grow"><div class="stage" data-grow="ages">{sexes(t)}{view(t,0)}<nav aria-label="{e(t("gr.age"))}">{ages(l,"a")}</nav><p class="turn">{e(t("gr.turn"))}</p></div><div>{arts}</div></div>'
+      +f'<div class="grow"><div class="stage" data-grow="ages">{sexes(t)}{view(t,0)}<nav aria-label="{e(t("gr.age"))}">{ages(l,"a")}</nav></div><div>{arts}</div></div>'
       +f'<section class="band mist"><div class="in"><h2>{e(t("ck.h"))}</h2><p class="lede">{e(t("ck.p"))}</p><ul class="ck">'+"".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a,b in T["ck.r"][l])+f'</ul><div class="acts" style="margin-top:36px"><a class="btn" href="tel:+96170338272">{e(t("call"))}</a></div></div></section>'
       +f'<section class="band src"><div class="in"><h2>{e(t("src.h"))}</h2><p>{e(t("src.p"))}</p><ul lang="en" dir="ltr">'+"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(x)}</a></li>' for x,u in SOURCES)+"</ul></div></section>")
     posts=T["posts"][l]; body=""

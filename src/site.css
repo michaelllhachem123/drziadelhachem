@@ -257,4 +257,4 @@ img{display:block;max-width:100%}
   @keyframes tape{to{clip-path:inset(0)}}@keyframes tape-r{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
  }
 }
-@media print{.head,.bar,.grow .stage{position:static}.bar{display:none}.age{min-height:0}}
+@media print{.js .hrs .b{clip-path:none!important}.js .ic path{stroke-dashoffset:0!important}.head,.bar,.grow .stage{position:static}.bar{display:none}.age{min-height:0}}

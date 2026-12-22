@@ -56,6 +56,7 @@ svg{display:block;max-width:100%}
 .now[data-open="1"]::before{background:#1C7F55}
 
 /* who to call */
+.hero+.blue{padding-top:clamp(20px,2vw,36px)}
 .who{margin-top:36px}
 .who li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 40px;align-items:center;padding-block:26px;border-top:2px solid #4C76C2}
 .who p{color:#DCE7FA;max-width:32em;margin-top:4px}
@@ -141,16 +142,17 @@ svg{display:block;max-width:100%}
 .bar{display:none}
 
 @media(max-width:900px){
- .head .in{gap:0 14px;padding-block:8px 0}
- .nav{order:3;width:100%;justify-content:space-between;gap:0 10px}
+ .head .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding-block:8px 0}
+ .nav{order:3;grid-column:1/-1;justify-content:space-between;gap:0 10px}
+ .brand b{font-size:1.1rem}
  .nav a{font-size:.98rem;min-height:44px}
  .brand svg{width:38px;height:38px}
- .lang a{min-width:44px}
+ .lang{gap:0}.lang a{min-width:40px}
  .hero .in{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:0}
  .hero .say{padding:36px 20px 0;gap:18px}
  .kids{margin-top:34px}.kids text{font-size:36px}
  .fever .in,.find .in,.top .in,.post .in,.hosp,.foot .in{grid-template-columns:minmax(0,1fr)}
- .find .say,.top .say{padding-bottom:0}
+ .find .say,.top .say{padding-bottom:0}.top .say:only-child{padding-bottom:44px}
  .bldg{margin-inline:0;width:min(100%,430px)}
  .people{margin-inline:0;width:min(74%,320px);margin-top:4px}
  .sv,.ex{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
@@ -159,6 +161,7 @@ svg{display:block;max-width:100%}
  .bar .btn{min-height:48px;padding:4px 8px;font-size:1rem}
 }
 @media(max-width:600px){
+ .say .btn{padding-inline:17px}
  .who li{grid-template-columns:minmax(0,1fr)}
  .who .side{justify-items:start}
  .hrs li{grid-template-columns:6.4em minmax(0,1fr)}

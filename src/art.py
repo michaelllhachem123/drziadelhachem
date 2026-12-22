@@ -103,11 +103,9 @@ def teen():
     return ''.join(o)
 
 def ruler():
-    o=[f'<rect x="952" y="-1000" width="48" height="{F+1000}" fill="{WHITE}"/>']
-    for cm in range(5,525,5):
-        yy=F-cm*3.1
-        w=30 if cm%50==0 else 22 if cm%10==0 else 12
-        o.append(f'<rect x="952" y="{yy-1.5:.1f}" width="{w}" height="3" fill="{INK if cm%50 else RED}"/>')
+    # one 50 cm stretch of the ruler, repeated up the wall so it always reaches the header
+    ticks=''.join(f'<rect y="{155-cm*3.1+1.5:.1f}" width="{30 if cm==50 else 22 if cm%10==0 else 12}" height="3" fill="{RED if cm==50 else INK}"/>' for cm in range(5,55,5))
+    o=[f'<defs><pattern id="rl" x="952" y="{F-155*30}" width="48" height="155" patternUnits="userSpaceOnUse"><rect width="48" height="155" fill="{WHITE}"/>{ticks}</pattern></defs><rect x="952" y="{F-155*24}" width="48" height="{155*24}" fill="url(#rl)"/>']
     for x,h in((128,204),(302,285),(474,384),(654,449),(850,514)):
         o.append(f'<path d="M{x} {F-h}H952" stroke="{INK}" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>')
     return ''.join(o)
@@ -145,7 +143,7 @@ ICONS={
  'plaster':_s(f'<g transform="rotate(-35 48 48)"><rect x="6" y="32" width="84" height="32" rx="16" fill="#EDB28A"/><rect x="33" y="32" width="30" height="32" fill="#F9DCC6"/>'+''.join(dot(41+a*7,41+b*7,1.9,"#C9855A") for a in range(3) for b in range(3))+'</g>'),
  'ruler':_s(f'<rect x="28" y="4" width="40" height="88" rx="4" fill="{Y}"/>'+''.join(f'<rect x="28" y="{12+i*9}" width="{22 if i%3==0 else 13}" height="3.2" fill="{RED if i%3==0 else INK}"/>' for i in range(9))),
  'steth':_s(line('M24 10h-6v22a18 18 0 0 0 36 0V10h-6',INK,6)+line('M36 50v12a18 18 0 0 0 36 0v-6',INK,6)+dot(72,46,13,RED)+dot(72,46,6,WHITE)),
- 'talk':_s(shape('M8 14h52q6 0 6 6v26q0 6 -6 6H30l-14 13V52H8q-6 0 -6 -6V20q0 -6 6 -6z',BLUE)+shape('M44 40h42q6 0 6 6v24q0 6 -6 6h-6v13L67 76H44q-6 0 -6 -6V46q0 -6 6 -6z',WHITE)+''.join(dot(53+i*12,58,3.6,INK) for i in range(3))),
+ 'talk':_s(shape('M8 14h52q6 0 6 6v26q0 6 -6 6H30l-14 13V52H8q-6 0 -6 -6V20q0 -6 6 -6z',BLUE)+shape('M44 40h42q6 0 6 6v24q0 6 -6 6h-6v13L67 76H44q-6 0 -6 -6V46q0 -6 6 -6z',Y)+''.join(dot(53+i*12,58,3.6,INK) for i in range(3))),
 }
 
 def thermometer():

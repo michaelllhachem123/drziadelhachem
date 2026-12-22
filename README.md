@@ -23,6 +23,6 @@ Every push to `main` goes live. No database, no sign-in, no cookies.
 
 - **Feedback:** the form writes the visitor's message into WhatsApp, addressed to the secretary. The visitor presses send. Nothing is stored on the site.
 - **Old addresses:** `about.html`, `updates.html`, `contact.html` and `feedback.html` still open the right pages, so a printed QR code keeps working.
-- **Photos of patients:** none, unless the parents agreed in writing to the website.
+- **Photos of patients:** none. Using any needs the parents' permission first.
 - **Waiting for Dr. Ziad:** the name of his second hospital and his years of experience. Both were on the old site and are left out until he confirms them.
 - **Fonts:** Baloo Bhaijaan 2 and Readex Pro, both under the SIL Open Font License, served from `assets/fonts`.

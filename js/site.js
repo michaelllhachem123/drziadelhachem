@@ -52,6 +52,13 @@
   }
   paint(); setInterval(paint, 60000);
 
+  /* Small once-only movements start when they come into view. */
+  var watch = $$("[data-view]");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }); }, { threshold: .25 });
+    watch.forEach(function (e) { io.observe(e); });
+  } else watch.forEach(function (e) { e.classList.add("seen"); });
+
   $$("[data-copy]").forEach(function (b) {
     var label = b.textContent;
     b.addEventListener("click", function () {

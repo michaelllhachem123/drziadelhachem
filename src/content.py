@@ -60,6 +60,8 @@ T={
 'ab.p2':["He listens first, then explains what he sees in plain words.",
  "Il écoute d'abord, puis explique ce qu'il constate avec des mots simples.",
  "يستمع أولًا، ثم يشرح ما يراه بكلمات بسيطة."],
+'mt.h':["Meet Dr. Ziad","Le Dr Ziad","تعرّفوا على الدكتور زياد"],
+'mt.more':["More about the doctor","En savoir plus sur le médecin","المزيد عن الطبيب"],
 'ex.h':["What you can expect","Ce que vous pouvez attendre","ماذا تتوقّعون"],
 'ex':[
  [["Time","A visit lasts as long as your child needs. Bring all your questions."],["An answer","If a child he follows needs him urgently, you reach Dr. Ziad himself, day or night."],["A familiar face","He knows your child, and their story carries on from one visit to the next."]],

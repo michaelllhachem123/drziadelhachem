@@ -101,8 +101,12 @@ svg{display:block;max-width:100%}
 .top .say p{font-size:1.15rem;max-width:36em}
 .top h1{font-size:clamp(2.5rem,5.2vw,4.3rem)}
 .people{width:min(100%,430px);height:auto;margin-inline-start:auto;margin-top:32px}
-.photo{width:min(100%,430px);margin-inline-start:auto}
-.photo img{display:block;width:100%;height:auto}
+.photo{width:min(100%,390px);margin-inline-start:auto;padding-top:44px}
+.photo img{display:block;width:100%;height:auto;border-radius:12px 12px 0 0}
+.meet .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:end}
+.meet .photo{margin:0}
+.meet .say{padding-block:clamp(44px,6vw,84px);align-self:center;display:grid;gap:18px;justify-items:start}
+.meet .say p{font-size:1.15rem;max-width:36em}
 .ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:36px}
 .ex h3{font-size:1.7rem}.ex p{margin-top:8px}
 .hosp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 48px}
@@ -151,8 +155,9 @@ svg{display:block;max-width:100%}
  .hero .in{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:0}
  .hero .say{padding:36px 20px 0;gap:18px}
  .kids{margin-top:34px}.kids text{font-size:36px}
- .fever .in,.find .in,.top .in,.post .in,.hosp,.foot .in{grid-template-columns:minmax(0,1fr)}
+ .fever .in,.meet .in,.find .in,.top .in,.post .in,.hosp,.foot .in{grid-template-columns:minmax(0,1fr)}
  .find .say,.top .say{padding-bottom:0}.top .say:only-child{padding-bottom:44px}
+ .meet .say{order:-1;padding-bottom:0}.photo,.meet .photo{margin:0;padding-top:8px;width:min(82%,340px)}
  .bldg{margin-inline:0;width:min(100%,430px)}
  .people{margin-inline:0;width:min(74%,320px);margin-top:4px}
  .sv,.ex{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}

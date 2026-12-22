@@ -103,13 +103,15 @@ def acts(t,second=True): return f'<div class="acts"><a class="btn" href="tel:+96
 for l in range(3):
     t=lambda k,l=l:T[k][l]
     rtl=l==2; name=t("name"); desc=t("d.index")
+    photo=f'<figure class="photo"><img src="/assets/dr-ziad.jpg" width="624" height="728" alt="{e(name)}"></figure>' if PHOTO else ""
     kids=art.kids(T["ages"][l],rtl,title=e(t("kids.alt"))).replace("><",f'><rect x="-3000" y="{art.F}" width="7000" height="400" fill="{art.BLUE}"/><',1)
     page(l,"index",f'{name} | {t("role")}',desc,
       f'<section class="hero"><div class="in"><div class="say"><h1>{e(t("h1"))}</h1><p>{e(t("lead"))}</p>{acts(t)}<p class="now">{e(t("hr.static"))}</p></div>{kids}</div></section>'
       +who(t)
+      +(f'<section class="meet sky"><div class="in">{photo}<div class="say"><h2>{e(t("mt.h"))}</h2><p>{e(t("ab.p1"))}</p><p>{e(t("ab.p2"))}</p><a class="btn dark" href="{href(l,"about")}">{e(t("mt.more"))}</a></div></div></section>' if photo else "")
       +f'<section class="band fever"><div class="in">{art.thermometer()}<div><h2>{e(t("fv.h"))}</h2><p>{e(t("fv.p"))}</p><p><a class="txt" href="{href(l,"updates")}">{e(t("fv.more"))}</a></p></div><div>{when(T["fv.l"][l])}<p class="red">{e(t("tp.140"))}</p></div></div></section>'
       +services(t,l,"pale")+hours(t,l)+find(t,rtl))
-    pic=f'<figure class="photo"><img src="/assets/dr-ziad.jpg" alt="{e(name)}"></figure>' if PHOTO else art.people(["toddler","girl"],370,225,e(t("kids2.alt")),rtl)
+    pic=photo or art.people(["toddler","girl"],370,225,e(t("kids2.alt")),rtl)
     page(l,"about",f'{t("ab.t")}',t("ab.p1"),
       f'<section class="top sky"><div class="in"><div class="say"><h1>{e(name)}</h1><p>{e(t("ab.p1"))}</p><p>{e(t("ab.p2"))}</p>{acts(t,False)}</div>{pic}</div></section>'
       +f'<section class="band blue"><div class="in"><h2>{e(t("ex.h"))}</h2><div class="ex">'+"".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a,b in T["ex"][l])+"</div></div></section>"

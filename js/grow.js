@@ -16,6 +16,9 @@
   var view = function (i) { return Math.exp(lerp(VIEW.map(Math.log), i)); };
   var two = function (n) { return (n < 10 ? "0" : "") + n; };
 
+  var HALF = 16; // up to one year the body changes most, so there is a picture at every half step too (b03h = 3.5)
+  var nom = function (n) { return two(Math.floor(n)) + (n % 1 ? "h" : ""); };
+
   /* pictures: the seven ages first, the steps between them when the page is idle */
   var pics = {};
   function pic(n, urgent) {
@@ -27,8 +30,8 @@
   function load(s) {
     for (var k = 0; k <= LAST; k += STEP) pic(s + two(k), k === Math.round(cur) * STEP);
     if (calm.matches || thrift) return;
-    var q = []; [4, 2, 1].forEach(function (st) { for (var k = st; k < LAST; k += st) if (q.indexOf(k) < 0 && k % STEP) q.push(k); });
-    (function more() { q.splice(0, 6).forEach(function (k) { pic(s + two(k)); }); if (q.length) idle(more); })();
+    var q = []; [4, 2, 1].forEach(function (st) { for (var k = st; k < LAST; k += st) if (q.indexOf(k) < 0 && k % STEP) q.push(k); }); for (var j = .5; j < HALF; j++) q.push(j);
+    (function more() { q.splice(0, 6).forEach(function (k) { pic(s + nom(k)); }); if (q.length) idle(more); })();
   }
   function near(f) { for (var d = 0; d <= LAST; d++) { for (var m = -1; m < 2; m += 2) { var k = f + d * m; if (k >= 0 && k <= LAST) { var p = pics[sex + two(k)]; if (p && p.ok) return [p, k]; } } } return null; }
 
@@ -64,15 +67,15 @@
   function draw() {
     var d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (!w || !h) return false;
     var fh = Math.min(h, w * .98 * FH / FW); if (cv.width !== w || cv.height !== h) { cv.width = mix.width = w; cv.height = h; } if (mix.height !== Math.round(fh)) mix.height = Math.round(fh);
-    var V = view(cur), f = cur * STEP, a = Math.floor(f + 1e-6), t = Math.max(0, Math.min(1, (f - a - .5) / .5 + .5)), k = Math.round(cur), A, B;
+    var V = view(cur), f = cur * STEP, half = f < HALF - 1e-6 && (pics[sex + nom(Math.floor(f + 1e-6) + .5)] || {}).ok ? .5 : 1, a = Math.floor(f / half + 1e-6) * half, t = Math.max(0, Math.min(1, ((f - a) / half - .5) / .5 + .5)), k = Math.round(cur), A, B;
     mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, w, fh); mx.globalCompositeOperation = "lighter"; mx.imageSmoothingQuality = "high";
     if (Math.abs(turn) > .5 && Math.abs(cur - k) < .02) { // turned by hand
-      var u = Math.max(-60, Math.min(60, turn)) / 30, lo = Math.floor(u), q = u - lo, nm = function (n) { n = Math.max(-2, Math.min(2, n)); return sex + two(k * STEP) + (n ? "_" + n * 30 : ""); };
+      var lim = k ? 60 : 30, u = Math.max(-lim, Math.min(lim, turn)) / 30, lo = Math.floor(u), q = u - lo, nm = function (n) { n = Math.max(-2, Math.min(2, n)); return sex + two(k * STEP) + (n ? "_" + n * 30 : ""); };
       A = pic(nm(lo), 1); B = pic(nm(lo + 1), 1); if (A && B) { put(A, k * STEP, 1 - q, V, fh, w); put(B, k * STEP, q, V, fh, w); }
     }
     if (!A || !B || !(Math.abs(turn) > .5)) {
-      mx.clearRect(0, 0, w, fh); A = pics[sex + two(a)]; B = t > .001 ? pics[sex + two(a + 1)] : null; if (t > .999 && B) { A = B; a++; t = 0; B = null; }
-      if (A && A.ok && (!t || t <= .001 || (B && B.ok))) { put(A, a, B ? 1 - t : 1, V, fh, w); if (B) put(B, a + 1, t, V, fh, w); }
+      mx.clearRect(0, 0, w, fh); A = pics[sex + nom(a)]; B = t > .001 ? pics[sex + nom(a + half)] : null; if (t > .999 && B) { A = B; a += half; t = 0; B = null; }
+      if (A && A.ok && (!t || t <= .001 || (B && B.ok))) { put(A, a, B ? 1 - t : 1, V, fh, w); if (B) put(B, a + half, t, V, fh, w); }
       else { var n = near(Math.round(f)); if (!n) return false; put(n[0], n[1], 1, V, fh, w); }
     }
     mx.globalAlpha = 1; mx.globalCompositeOperation = "source-over";

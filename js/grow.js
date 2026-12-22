@@ -33,8 +33,10 @@
   function near(f) { for (var d = 0; d <= LAST; d++) { for (var m = -1; m < 2; m += 2) { var k = f + d * m; if (k >= 0 && k <= LAST) { var p = pics[sex + two(k)]; if (p && p.ok) return [p, k]; } } } return null; }
 
   var mix = document.createElement("canvas"), mx = mix.getContext("2d");
+  var HT = {}; // both pictures are drawn at the height of the moment, so their edges meet while one gives way to the next
+  function tall(i) { var L = HT[sex] || (HT[sex] = T.h.map(function (x) { return x[sex === "g" ? 0 : 1]; })); return lerp(L, i); }
   function put(p, k, alpha, V, h, w) { // a picture at the scale of the moment, feet always on the same line
-    var s = view(k / STEP) / V, H = h * s, W = H * FW / FH, y0 = h * (1 - GROUND); mx.globalAlpha = alpha; mx.drawImage(p, w / 2 - W / 2, y0 - H * (1 - GROUND), W, H);
+    var s = view(k / STEP) / V * tall(cur) / tall(k / STEP), H = h * s, W = H * FW / FH, y0 = h * (1 - GROUND); mx.globalAlpha = alpha; mx.drawImage(p, w / 2 - W / 2, y0 - H * (1 - GROUND), W, H);
   }
   function meter(w, h, V, cm, d) {
     var g = h * (1 - GROUND), px = h / V / 100, bw = Math.max(46 * d, Math.min(66 * d, h * .10)), hy = g - cm * px, ty = Math.max(4 * d, hy - 35 * d), fw = h * FW / FH, x = Math.min(w - bw - 4 * d, w / 2 + fw * .47), top = 0, c, y, L;
@@ -62,19 +64,19 @@
   function draw() {
     var d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (!w || !h) return false;
     var fh = Math.min(h, w * .98 * FH / FW); if (cv.width !== w || cv.height !== h) { cv.width = mix.width = w; cv.height = h; } if (mix.height !== Math.round(fh)) mix.height = Math.round(fh);
-    var V = view(cur), f = cur * STEP, a = Math.floor(f + 1e-6), t = f - a, k = Math.round(cur), A, B;
+    var V = view(cur), f = cur * STEP, a = Math.floor(f + 1e-6), t = Math.max(0, Math.min(1, (f - a - .5) / .5 + .5)), k = Math.round(cur), A, B;
     mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, w, fh); mx.globalCompositeOperation = "lighter"; mx.imageSmoothingQuality = "high";
     if (Math.abs(turn) > .5 && Math.abs(cur - k) < .02) { // turned by hand
       var u = Math.max(-60, Math.min(60, turn)) / 30, lo = Math.floor(u), q = u - lo, nm = function (n) { n = Math.max(-2, Math.min(2, n)); return sex + two(k * STEP) + (n ? "_" + n * 30 : ""); };
       A = pic(nm(lo), 1); B = pic(nm(lo + 1), 1); if (A && B) { put(A, k * STEP, 1 - q, V, fh, w); put(B, k * STEP, q, V, fh, w); }
     }
     if (!A || !B || !(Math.abs(turn) > .5)) {
-      mx.clearRect(0, 0, w, fh); A = pics[sex + two(a)]; B = t > .001 ? pics[sex + two(a + 1)] : null;
+      mx.clearRect(0, 0, w, fh); A = pics[sex + two(a)]; B = t > .001 ? pics[sex + two(a + 1)] : null; if (t > .999 && B) { A = B; a++; t = 0; B = null; }
       if (A && A.ok && (!t || t <= .001 || (B && B.ok))) { put(A, a, B ? 1 - t : 1, V, fh, w); if (B) put(B, a + 1, t, V, fh, w); }
       else { var n = near(Math.round(f)); if (!n) return false; put(n[0], n[1], 1, V, fh, w); }
     }
     mx.globalAlpha = 1; mx.globalCompositeOperation = "source-over";
-    var H = T.h.map(function (x) { return x[sex === "g" ? 0 : 1]; }), cm = lerp(H, cur), off = h - fh; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h); ctx.translate(0, off);
+    var cm = tall(cur), off = h - fh; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h); ctx.translate(0, off);
     var m = meter(w, fh, V, cm, d); mark(w, m, cm, d); ctx.drawImage(mix, 0, 0); tag(w, m, Math.round(cm), d, 1 - Math.max(0, Math.min(1, (cur - 1.2) * 4)));
     if (!cv.classList.contains("on")) cv.classList.add("on"); return true;
   }

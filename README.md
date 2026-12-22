@@ -17,7 +17,7 @@ Every push to `main` goes live. No database, no sign-in, no cookies.
 | Public holidays | `HOLIDAYS` in `js/site.js` |
 | Colors and layout | `src/site.css` |
 | Growth page: ages, advice, heights, sources | `STAGES` and `SOURCES` at the end of `src/content.py` |
-| The growing child | 14 still pictures in `assets/grow/`, made by `src/stills.py`; `js/grow.js` fades between them and draws the meter |
+| The growing child | 16 still pictures in `assets/grow/`, made by `src/stills.py`; `js/grow.js` fades between them and draws the meter |
 | Line drawings | `src/art.py` |
 | Photo of Dr. Ziad alone | save as `assets/dr-ziad.jpg` (portrait shape); it then appears at the top of the About page |
 | Clinic photos | `assets/photos/`, order in `GALLERY` in `src/build.py` |

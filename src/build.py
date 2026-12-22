@@ -105,7 +105,7 @@ def services(t,l,c=""):
     return f'<section class="band {c}"><div class="in"><h2>{e(t("sv.h"))}</h2><ul class="sv" data-view>'+"".join(f'<li>{art.ICONS[i]}<div><h3>{e(h)}</h3><p>{e(d)}</p></div></li>' for i,h,d in T["sv"][l])+"</ul></div></section>"
 def acts(t,second=True): return f'<div class="acts"><a class="btn" href="tel:+96170338272">{e(t("call"))}</a>'+(f'<a class="btn line" href="https://wa.me/96170338272" target="_blank" rel="noopener">{e(t("wa"))}</a>' if second else "")+"</div>"
 
-def ages(l,tag): # the seven ages under the figure
+def ages(l,tag): # the eight ages under the figure
     return '<div class="ages">'+"".join((f'<button type="button" aria-label="{e(k["age"][l])}">' if tag=="button" else f'<a href="#{k["id"]}" aria-label="{e(k["age"][l])}">')+f'<b>{k["n"]}</b>{e(k["u"][l])}</{tag}>' for k in STAGES)+"</div>"
 def view(t,i): return f'<div class="view"><img src="/assets/grow/boy-{i+1}.webp" width="640" height="860" alt="{e(t("gr.fig"))}"><canvas aria-hidden="true"></canvas></div>'
 def sexes(t): return f'<div class="sex" role="group" aria-label="{e(t("gr.sex"))}">'+"".join(f'<button type="button" data-sex="{k}" aria-pressed="{"true" if k=="b" else "false"}">{e(t("gr."+k))}</button>' for k in "bg")+"</div>"
@@ -124,7 +124,7 @@ for l in range(3):
     pic=port.replace(' loading="lazy"',"") if PHOTO else f'<div class="pic"><img src="/assets/photos/desk.webp" width="1050" height="508" alt="{e(t("gl.alt"))}"></div>'
     page(l,"index",f'{name} | {t("role")}',desc,
       f'''<section class="hero"><div class="in"><div class="say"><h1>{e(t("h1"))}</h1><p>{e(t("lead"))}</p>{acts(t)}<p class="now">{e(t("hr.static"))}</p></div>
-<div class="stage" data-grow="hero">{sexes(t)}{view(t,0)}<div class="dial" hidden><input type="range" min="0" max="6" step=".01" value="0" aria-label="{e(t("gr.age"))}">{ages(l,"button")}</div><p class="cap"></p><a class="txt" href="{href(l,"growth")}">{e(t("gr.more"))}</a></div></div></section>'''
+<div class="stage" data-grow="hero">{sexes(t)}{view(t,0)}<div class="dial" hidden><input type="range" min="0" max="7" step=".01" value="0" aria-label="{e(t("gr.age"))}">{ages(l,"button")}</div><p class="cap"></p><a class="txt" href="{href(l,"growth")}">{e(t("gr.more"))}</a></div></div></section>'''
       +who(t)
       +f'<section class="band meet mist"><div class="in"><div class="say"><h2>{e(t("mt.h"))}</h2><p>{e(t("ab.p1"))}</p><p>{e(t("ab.p2"))}</p><a class="btn" href="{href(l,"about")}">{e(t("mt.more"))}</a></div>{port}</div></section>'
       +f'<section class="band cars">{carousel(t,HOMEPICS,t("gl.h"))}</section>'
@@ -140,9 +140,10 @@ for l in range(3):
     for k in STAGES:
         labels=list(T["gr.k"][l]); 
         if k["id"]=="15-years": labels[2]=t("gr.k15")
+        if k["id"]=="newborn": labels[2]=t("gr.k0"); labels.append(t("gr.now"))
         arts+=f'''<article class="age" id="{k["id"]}"><div><h2>{e(k["age"][l])}</h2><p class="line">{e(k["line"][l])}</p></div>
 <div><h3>{e(t("gr.see"))}</h3><ul class="see">{"".join(f"<li>{e(x)}</li>" for x in k["see"][l])}</ul></div>
-<div><h3>{e(t("gr.do"))}</h3><dl class="do">{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a,b in zip(labels,k["do"][l]))}</dl></div>
+<div><h3>{e(t("gr.do"))}</h3><dl class="do">{"".join(f"""<div{" class=urg" if a==t("gr.now") else ""}><dt>{e(a)}</dt><dd>{e(b)}</dd></div>""" for a,b in zip(labels,k["do"][l]))}</dl></div>
 <p class="tall"><b>{tall(t,k)}</b>{e(t("gr.half"))}</p></article>'''
     page(l,"growth",f'{t("gr.h")} | {name}',t("gr.p"),
       f'<section class="top deep"><div class="in"><h1>{e(t("gr.h"))}</h1><div class="say"><p>{e(t("gr.p"))}</p><p>{e(t("gr.pace"))}</p></div></div></section>'

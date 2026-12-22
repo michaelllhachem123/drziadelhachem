@@ -16,7 +16,7 @@ PAGES=["index","about","updates","contact","feedback"]; NAVK=["n.home","n.about"
 MAP="https://www.google.com/maps?q=34.120250,35.653222"
 DAYS=["Mo","Tu","We","Th","Fr"]
 # Clinic photos on the About page, in this order: assets/photos/<name>.webp, 3 by 4, no patient papers in view
-GALLERY=["2","4","5","3","6","7","8","1"]
+GALLERY=["2","17","9","4","21","5","13","3","12","23","6","15","11","7","19","8","10","18","1","20","14"]  # the first one shows double size; 21 photos fill every row
 PHOTO=os.path.exists(f"{ROOT}/assets/dr-ziad.jpg")
 e=html.escape
 

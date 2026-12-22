@@ -1,5 +1,5 @@
-/* "How your child grows": a boy and a girl at seven ages, from 2 months to 15 years, beside a height meter.
-   One still picture per age, assets/grow/boy-1.webp to boy-7.webp and girl-1 to girl-7. src/stills.py makes them
+/* "How your child grows": a boy and a girl at eight ages, from birth to 15 years, beside a height meter.
+   One still picture per age, assets/grow/boy-1.webp to boy-8.webp and girl-1 to girl-8. src/stills.py makes them
    from cut-out pictures. One picture fades into the next and only the meter moves. */
 (function () {
   "use strict";
@@ -7,7 +7,7 @@
   var T = JSON.parse(document.getElementById("g").textContent), cv = box.querySelector("canvas"), ctx = cv.getContext("2d");
   var dial = box.querySelector("input"), cap = box.querySelector(".cap"), marks = [].slice.call(box.querySelectorAll(".ages > *")), sexes = [].slice.call(box.querySelectorAll("[data-sex]"));
   var hero = box.dataset.grow === "hero", calm = matchMedia("(prefers-reduced-motion:reduce)"), rtl = document.documentElement.dir === "rtl", thrift = navigator.connection && navigator.connection.saveData;
-  var VIEW = [.76, .76, .94, 1.03, 1.27, 1.46, 1.93]; // metres from top to bottom of the picture at each age, the same numbers as in src/stills.py
+  var VIEW = [.76, .86, .76, .94, 1.03, 1.27, 1.46, 1.93]; // metres from top to bottom of the picture at each age, the same numbers as in src/stills.py
   var FW = 640, FH = 860, GROUND = .085, FADE = .7, SLIDE = 1;
   var sex = "b", cur = 0, goal = 0, from = 0, clock = 1, now = -1, raf = 0, last = 0, play = 0, seen = false;
   var lerp = function (L, i) { var k = Math.min(L.length - 2, Math.floor(i)), t = i - k; return L[k] * (1 - t) + L[k + 1] * t; };
@@ -22,7 +22,7 @@
     p.onload = function () { p.ok = true; wake(); }; p.src = "/assets/grow/" + n + ".webp"; return p;
   }
   function key(s, i) { return (s === "g" ? "girl-" : "boy-") + (i + 1); }
-  function load(s) { pic(key(s, goal), 1); for (var i = 0; i < 7; i++) pic(key(s, i)); }
+  function load(s) { pic(key(s, goal), 1); for (var i = 0; i < 8; i++) pic(key(s, i)); }
 
   var mix = document.createElement("canvas"), mx = mix.getContext("2d");
   function meter(w, h, V, cm, d) {
@@ -56,12 +56,12 @@
     for (n in pics) if (pics[n].w > 0) { any = true; mx.globalAlpha = ease(pics[n].w); mx.drawImage(pics[n], w / 2 - fw / 2, 0, fw, fh); }
     if (!any) return; // the plain picture stays until the first one is here
     var cm = tall(cur); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h); ctx.translate(0, h - fh);
-    var m = meter(w, fh, view(cur), cm, d); mark(w, m, cm, d); ctx.drawImage(mix, 0, 0); tag(w, m, Math.round(cm), d, 1 - Math.max(0, Math.min(1, (cur - 1.2) * 4)));
+    var m = meter(w, fh, view(cur), cm, d); mark(w, m, cm, d); ctx.drawImage(mix, 0, 0); tag(w, m, Math.round(cm), d, 1 - Math.max(0, Math.min(1, (cur - 2.2) * 4)));
     cv.classList.add("on");
   }
   function tick(t) {
     raf = 0; var d = Math.min(.05, (t - last) / 1000 || .016), busy = false, show = pic(key(sex, goal), 1), rest = 0, n; last = t;
-    if (play) { play -= d; busy = true; if (play <= 0) { play = 0; if (goal < 4) { go(goal + 1, true); if (dial) dial.value = goal; play = goal < 4 ? 2.1 : 0; } } }
+    if (play) { play -= d; busy = true; if (play <= 0) { play = 0; if (goal < 5) { go(goal + 1, true); if (dial) dial.value = goal; play = goal < 5 ? 2.1 : 0; } } }
     if (clock < 1) { clock = calm.matches ? 1 : Math.min(1, clock + d / SLIDE); cur = from + (goal - from) * ease(clock); busy = busy || clock < 1; }
     if (show.ok && show.w < 1) { // the new picture comes in while whatever is on show gives way
       for (n in pics) if (pics[n] !== show) rest += pics[n].w;
@@ -95,11 +95,11 @@
     dial.addEventListener("change", function () { dial.value = goal; });
     dial.addEventListener("keydown", function (e) {
       var d = { ArrowUp: 1, ArrowDown: -1, ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
-      if (!d) return; e.preventDefault(); dial.value = Math.max(0, Math.min(6, goal + d)); go(+dial.value);
+      if (!d) return; e.preventDefault(); dial.value = Math.max(0, Math.min(7, goal + d)); go(+dial.value);
     });
     marks.forEach(function (m, i) { m.addEventListener("click", function () { dial.value = i; go(i); }); });
     // goes through the ages once by itself and stops at 5 years
-    if (!calm.matches && !thrift) play = 2.4; else cur = goal = 4;
+    if (!calm.matches && !thrift) play = 2.4; else cur = goal = 5;
     dial.value = goal; name(goal);
   } else {
     var list = [].slice.call(document.querySelectorAll(".age"));

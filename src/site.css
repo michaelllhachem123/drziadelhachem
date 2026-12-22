@@ -175,6 +175,7 @@ img{display:block;max-width:100%}
 .see li{position:relative;padding-block:9px;padding-inline-start:26px}
 .see li::before{content:"";position:absolute;inset-inline-start:2px;top:1.12em;width:9px;height:9px;border-radius:50%;background:var(--gold)}
 .do div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:2px 18px;padding-block:13px;border-top:1px solid var(--line)}
+.do .urg dt{color:#A8321F}
 .do dt{font-weight:500;color:var(--sea)}
 .tall b{font-weight:500}.tall{color:var(--soft)}.tall b{color:var(--ink);display:block}
 .ck{margin-top:44px}

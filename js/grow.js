@@ -62,7 +62,7 @@
     var t = cm + " " + T.cm, s = lying > .02 ? T.lying : ""; ctx.font = "500 " + Math.round(17 * d) + "px Messiri,Readex,sans-serif"; var tw = ctx.measureText(t).width + 20 * d, th = 30 * d, x = rtl ? m.x + m.bw - 2 * d : m.x + m.bw - tw + 2 * d;
     x = Math.max(4 * d, Math.min(w - tw - 4 * d, x)); var y = Math.max(4 * d, m.y - th - 5 * d);
     ctx.fillStyle = "#EFB02E"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, tw, th, th / 2); else ctx.rect(x, y, tw, th); ctx.fill(); ctx.fillStyle = "#12303F"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(t, x + tw / 2, y + th / 2 + d);
-    if (s) { ctx.globalAlpha = Math.min(1, lying); ctx.font = "400 " + Math.round(13 * d) + "px Readex,Arial,sans-serif"; ctx.fillStyle = "#E7EFF1"; ctx.textAlign = rtl ? "left" : "right"; var nar = w < 560 * d; ctx.fillText(s, rtl ? x + tw + 8 * d : x - 8 * d, nar ? Math.max(m.y, y + th) + 16 * d : y + th / 2); ctx.globalAlpha = 1; }
+    if (s) { ctx.globalAlpha = Math.min(1, lying); ctx.font = "400 " + Math.round(13 * d) + "px Readex,Arial,sans-serif"; ctx.fillStyle = "#E7EFF1"; ctx.textAlign = rtl ? "left" : "right"; var nar = w < 560 * d; ctx.fillText(s, rtl ? x + tw + 8 * d : x - 8 * d, nar || m.y < y + th ? Math.max(m.y, y + th) + 16 * d : y + th / 2); ctx.globalAlpha = 1; }
   }
   function draw() {
     var d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (!w || !h) return false;

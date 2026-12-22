@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><title>gl</title><body style="background:#184A62;color:#fff;font:15px monospace"><canvas id=c style="width:600px;height:600px;display:block"></canvas><pre id=o></pre>
+<script>const o=document.getElementById('o'),log=(...a)=>o.textContent+=a.join(' ')+'\n';console.warn=log;console.error=log;onerror=(m,s,l)=>log(m,l);
+const t=document.createElement('canvas');const g2=t.getContext('webgl2');log('webgl2',!!g2);if(g2){const d=g2.getExtension('WEBGL_debug_renderer_info');log(d&&g2.getParameter(d.UNMASKED_RENDERER_WEBGL),g2.getParameter(g2.MAX_VERTEX_UNIFORM_VECTORS))}else log('webgl1',!!document.createElement('canvas').getContext('webgl'));</script>
+<script src="/js/grow.js"></script>
+<script>const q=new URLSearchParams(location.search);let n=0,t0=0;try{const a=Grow.mount(document.getElementById('c'),{s:+q.get('s')||0,frame(){n++;if(n==1)t0=performance.now();if(n==40)log('40 frames in',Math.round(performance.now()-t0),'ms')}});log('mount',!!a);window.a=a;if(a&&q.get('to'))setTimeout(()=>a.go(+q.get('to')),500)}catch(e){log(e.stack)}</script>

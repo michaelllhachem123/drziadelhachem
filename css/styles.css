@@ -139,7 +139,7 @@ img{display:block;max-width:100%}
 .top .say:only-child{grid-column:1/-1}
 .top .say p{font-size:1.14rem;max-width:36em}
 .top.deep .say p{color:#E4EEF2}
-.photo{width:min(100%,400px);margin-inline-start:auto}.photo img{aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
+.photo{width:min(100%,380px);margin-inline-start:auto}
 /* clinic photos that move by themselves */
 .cars{overflow:hidden}
 .carh{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
@@ -172,7 +172,8 @@ img{display:block;max-width:100%}
 .grow .stage{position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100dvh - 68px);background:var(--studio);display:grid;grid-template-rows:minmax(0,1fr) auto;padding:20px clamp(20px,4vw,64px) 24px}
 .grow .view{height:100%}
 .grow .ages{width:min(100%,520px);margin-inline:auto}
-.turn{position:absolute;inset-inline-start:clamp(20px,4vw,64px);top:24px;font-size:.88rem;color:var(--pale)}
+.grow .sex{inset-inline-start:clamp(20px,4vw,64px);top:20px}
+.turn{position:absolute;inset-inline-start:clamp(28px,4.4vw,76px);top:78px;font-size:.88rem;color:var(--pale)}
 .age{min-height:88vh;display:grid;align-content:center;gap:34px;padding:64px clamp(22px,5vw,88px);max-width:760px}
 .age+.age{border-top:1px solid var(--line)}
 .age h2{font-size:clamp(2.6rem,5vw,4.2rem);color:var(--sea)}
@@ -234,6 +235,7 @@ img{display:block;max-width:100%}
  .grow{grid-template-columns:minmax(0,1fr)}
  .grow .stage{top:0;z-index:4;height:46vh;height:46svh;min-height:300px;padding:8px 22px 6px}
  .turn{display:none}
+ .grow .sex{inset-inline-start:14px;top:10px}
  .age{min-height:0;padding:44px 22px;gap:26px;align-content:start;scroll-margin-top:max(46svh,300px)}
  .foot{padding-bottom:120px}
  .bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:fixed;inset-inline:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}

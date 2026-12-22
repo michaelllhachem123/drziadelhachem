@@ -16,7 +16,9 @@ Every push to `main` goes live. No database, no sign-in, no cookies.
 | Clinic hours | `hr.am`, `hr.pm` in `src/content.py`, `hours()` and `openingHours` in `src/build.py`, `HOURS` in `js/site.js` |
 | Public holidays | `HOLIDAYS` in `js/site.js` |
 | Colors and layout | `src/site.css` |
-| Drawings | `src/art.py` |
+| Growth page: ages, advice, heights, sources | `STAGES` and `SOURCES` at the end of `src/content.py` |
+| The 3D child | `js/grow.js` (poses, colors and sizes are in the table at the top) |
+| Line drawings | `src/art.py` |
 | Photo of Dr. Ziad alone | save as `assets/dr-ziad.jpg` (portrait shape); it then appears at the top of the About page |
 | Clinic photos | `assets/photos/`, order in `GALLERY` in `src/build.py` |
 
@@ -26,4 +28,6 @@ Every push to `main` goes live. No database, no sign-in, no cookies.
 - **Old addresses:** `about.html`, `updates.html`, `contact.html` and `feedback.html` still open the right pages, so a printed QR code keeps working.
 - **Photos with children:** only with the parents' permission, and with no patient papers in view. To take one off the site, remove its number from `GALLERY` and delete the file.
 - **Waiting for Dr. Ziad:** the name of his second hospital and his years of experience. Both were on the old site and are left out until he confirms them.
-- **Fonts:** Baloo Bhaijaan 2 and Readex Pro, both under the SIL Open Font License, served from `assets/fonts`.
+- **Growth advice:** written from WHO, CDC and American Academy of Pediatrics pages, all linked on the page. Dr. Ziad reads any change before it goes live. There is no vaccine calendar, because no current official Lebanese one was found.
+- **3D:** no library. Browsers without 3D show the still pictures in `assets/grow/`; visitors who ask for less motion get a still figure.
+- **Fonts:** El Messiri and Readex Pro, both under the SIL Open Font License, served from `assets/fonts`.

@@ -2,7 +2,7 @@
 """Builds the whole site: python3 src/build.py   (no packages needed)
 
 Wording: src/content.py   Look: src/site.css   Drawings: src/art.py
-Photo of Dr. Ziad: save it as assets/dr-ziad.jpg, run this again, and it appears on the About page.
+Photo of Dr. Ziad alone: save it as assets/dr-ziad.jpg, run this again, and it appears on the About page.
 """
 import hashlib, html, json, os, sys
 from urllib.parse import quote
@@ -15,6 +15,8 @@ LANGS=["en","fr","ar"]; LABEL=["EN","FR","ع"]; FULL=["English","Français","ا�
 PAGES=["index","about","updates","contact","feedback"]; NAVK=["n.home","n.about","n.updates","n.contact","n.feedback"]
 MAP="https://www.google.com/maps?q=34.120250,35.653222"
 DAYS=["Mo","Tu","We","Th","Fr"]
+# Clinic photos on the About page, in this order: assets/photos/<name>.webp, 3 by 4, no patient papers in view
+GALLERY=["2","4","5","3","6","7","8","1"]
 PHOTO=os.path.exists(f"{ROOT}/assets/dr-ziad.jpg")
 e=html.escape
 
@@ -108,13 +110,14 @@ for l in range(3):
     page(l,"index",f'{name} | {t("role")}',desc,
       f'<section class="hero"><div class="in"><div class="say"><h1>{e(t("h1"))}</h1><p>{e(t("lead"))}</p>{acts(t)}<p class="now">{e(t("hr.static"))}</p></div>{kids}</div></section>'
       +who(t)
-      +(f'<section class="meet sky"><div class="in">{photo}<div class="say"><h2>{e(t("mt.h"))}</h2><p>{e(t("ab.p1"))}</p><p>{e(t("ab.p2"))}</p><a class="btn dark" href="{href(l,"about")}">{e(t("mt.more"))}</a></div></div></section>' if photo else "")
+      +f'<section class="meet sky"><div class="in"><div class="say"><h2>{e(t("mt.h"))}</h2><p>{e(t("ab.p1"))}</p><p>{e(t("ab.p2"))}</p><a class="btn dark" href="{href(l,"about")}">{e(t("mt.more"))}</a></div><img src="/assets/photos/desk.webp" width="1050" height="508" loading="lazy" alt="{e(t("gl.alt"))}"></div></section>'
       +f'<section class="band fever"><div class="in">{art.thermometer()}<div><h2>{e(t("fv.h"))}</h2><p>{e(t("fv.p"))}</p><p><a class="txt" href="{href(l,"updates")}">{e(t("fv.more"))}</a></p></div><div>{when(T["fv.l"][l])}<p class="red">{e(t("tp.140"))}</p></div></div></section>'
       +services(t,l,"pale")+hours(t,l)+find(t,rtl))
     pic=photo or art.people(["toddler","girl"],370,225,e(t("kids2.alt")),rtl)
     page(l,"about",f'{t("ab.t")}',t("ab.p1"),
       f'<section class="top sky"><div class="in"><div class="say"><h1>{e(name)}</h1><p>{e(t("ab.p1"))}</p><p>{e(t("ab.p2"))}</p>{acts(t,False)}</div>{pic}</div></section>'
       +f'<section class="band blue"><div class="in"><h2>{e(t("ex.h"))}</h2><div class="ex">'+"".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a,b in T["ex"][l])+"</div></div></section>"
+      +f'<section class="band pale"><div class="in"><h2>{e(t("gl.h"))}</h2><div class="gal">'+"".join(f'<img src="/assets/photos/{i}.webp" width="660" height="880" loading="lazy" alt="{e(t("gl.alt"))}">' for i in GALLERY)+"</div></div></section>"
       +services(t,l)
       +f'<section class="band yel"><div class="in hosp"><h2>{e(t("hs.h"))}</h2><p>{e(t("hs.p"))}</p></div></section>')
     posts=T["posts"][l]; body=""

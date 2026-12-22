@@ -17,12 +17,13 @@ Every push to `main` goes live. No database, no sign-in, no cookies.
 | Public holidays | `HOLIDAYS` in `js/site.js` |
 | Colors and layout | `src/site.css` |
 | Drawings | `src/art.py` |
-| Photo of Dr. Ziad | `assets/dr-ziad.jpg` (portrait shape, about 620 by 730) |
+| Photo of Dr. Ziad alone | save as `assets/dr-ziad.jpg` (portrait shape); it then appears at the top of the About page |
+| Clinic photos | `assets/photos/`, order in `GALLERY` in `src/build.py` |
 
 ## Good to know
 
 - **Feedback:** the form writes the visitor's message into WhatsApp, addressed to the secretary. The visitor presses send. Nothing is stored on the site.
 - **Old addresses:** `about.html`, `updates.html`, `contact.html` and `feedback.html` still open the right pages, so a printed QR code keeps working.
-- **Photos of patients:** none. Using any needs the parents' permission first.
+- **Photos with children:** only with the parents' permission, and with no patient papers in view. To take one off the site, remove its number from `GALLERY` and delete the file.
 - **Waiting for Dr. Ziad:** the name of his second hospital and his years of experience. Both were on the old site and are left out until he confirms them.
 - **Fonts:** Baloo Bhaijaan 2 and Readex Pro, both under the SIL Open Font License, served from `assets/fonts`.

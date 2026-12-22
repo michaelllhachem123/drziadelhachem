@@ -69,6 +69,29 @@
     if (!navigator.clipboard) b.hidden = true;
   });
 
+  /* Clinic photos: they move by themselves, one at a time. A touch, the mouse, the keyboard or the pause button stops them. */
+  $$("[data-car]").forEach(function (box) {
+    var tr = $(".track", box), play = $("[data-play]", box), items = $$("li", tr), n = items.length, rtl = root.dir === "rtl" ? -1 : 1, calm = matchMedia("(prefers-reduced-motion:reduce)");
+    var on = !calm.matches, hold = false, seen = false, rest = 0;
+    items.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); $("img", c).loading = "lazy"; $("img", c).alt = ""; tr.append(c); });
+    var step = function () { return Math.abs(items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left); };
+    var pos = function () { return Math.abs(tr.scrollLeft); };
+    var jump = function (x) { tr.style.scrollBehavior = "auto"; tr.scrollLeft = x * rtl; tr.style.scrollBehavior = ""; };
+    var move = function (k) { // the second set of photos makes the row endless
+      var w = step(), i = Math.round(pos() / w); if (i >= n) { jump(pos() - n * w); i -= n; } if (i + k < 0) { jump(pos() + n * w); i += n; }
+      tr.scrollTo({ left: (i + k) * w * rtl, behavior: calm.matches ? "auto" : "smooth" });
+    };
+    var paint = function () { play.setAttribute("aria-label", on ? play.dataset.stop : play.dataset.go); box.toggleAttribute("data-on", on); };
+    $("[data-prev]", box).addEventListener("click", function () { rest = Date.now() + 6000; move(-1); });
+    $("[data-next]", box).addEventListener("click", function () { rest = Date.now() + 6000; move(1); });
+    play.addEventListener("click", function () { on = !on; rest = 0; paint(); if (on) move(1); });
+    tr.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hold = true; }); tr.addEventListener("pointerleave", function () { hold = false; });
+    tr.addEventListener("focus", function () { if (tr.matches(":focus-visible")) hold = true; }); tr.addEventListener("blur", function () { hold = false; });
+    ["touchstart", "touchmove", "touchend", "wheel"].forEach(function (x) { tr.addEventListener(x, function () { rest = Date.now() + 6000; }, { passive: true }); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }, { threshold: .3 }).observe(tr); else seen = true;
+    setInterval(function () { if (on && seen && !hold && !document.hidden && Date.now() > rest) move(1); }, 2800); paint();
+  });
+
   var form = $("#fb");
   if (!form) return;
   var done = $("#fbDone"), send = $("#fbSend");

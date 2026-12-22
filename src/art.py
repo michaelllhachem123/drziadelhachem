@@ -103,10 +103,9 @@ def teen():
     return ''.join(o)
 
 def ruler():
-    o=[f'<rect x="952" y="40" width="48" height="{F-40}" fill="{WHITE}"/>']
-    for cm in range(5,190,5):
+    o=[f'<rect x="952" y="-1000" width="48" height="{F+1000}" fill="{WHITE}"/>']
+    for cm in range(5,525,5):
         yy=F-cm*3.1
-        if yy<52: break
         w=30 if cm%50==0 else 22 if cm%10==0 else 12
         o.append(f'<rect x="952" y="{yy-1.5:.1f}" width="{w}" height="3" fill="{INK if cm%50 else RED}"/>')
     for x,h in((128,204),(302,285),(474,384),(654,449),(850,514)):

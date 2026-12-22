@@ -192,10 +192,10 @@ void main(){ vec3 p=aV.xyz, n=aN; vG=0; vH=vec3(0.); vU=aI; vC=uCol[7];
   var FS = `#version 300 es
 precision highp float;
 in vec3 vN, vC, vH, vP; in vec2 vS, vU; flat in int vG; out vec4 o;
-uniform vec3 uL, uEye, uHair, uBall; uniform sampler2D uT; uniform vec2 uMark;
+uniform vec3 uL, uEye, uHair, uBall; uniform sampler2D uT; uniform vec2 uMark, uRes;
 float ss(float a,float b,float x){ return smoothstep(a,b,x); }
 void main(){
-  if(vG==3){ float m=1.-(.5+.5*vS.y)*(.45+.55*vS.x); float f=1.-ss(.5,1.,length(vU)); o=vec4(vec3(.012,.05,.085)*0.,m*.62*f); return; }
+  if(vG==3){ float m=1.-(.5+.5*vS.y)*(.45+.55*vS.x); vec2 e=min(gl_FragCoord.xy,uRes-gl_FragCoord.xy)/uRes; float f=(1.-ss(.5,1.,length(vU)))*ss(0.,.16,e.x)*ss(0.,.05,e.y); o=vec4(0.,0.,0.,m*.55*f); return; }
   vec3 n=normalize(vN), v=normalize(uEye-vP), c=vC;
   if(vG==1&&vH.z>.3){ float a=vH.x,b=vH.y,ex=abs(a)-.34,ey=b+.06;
     float ck=exp(-(pow(abs(a)-.52,2.)+pow(b+.34,2.))/.024)*.3; c=mix(c,vec3(.66,.27,.2),ck);
@@ -300,7 +300,7 @@ void main(){
       gl.uniform3fv(U("uHC"), k.headC); gl.uniform3fv(U("uHR"), k.R); gl.uniform3fv(U("uHU"), k.U); gl.uniform3fv(U("uHF"), k.F); gl.uniform1f(U("uHr"), k.hr / 100);
       gl.uniform2f(U("uMark"), k.H / 100, Math.max(0, Math.min(1, cur - 1.2)));
       gl.uniform1i(U("uSh"), shadows);
-      gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniform2f(U("uRes"), w, h); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       var put = function (m, mode, c) { gl.uniform1i(U("uMode"), mode); gl.uniform3fv(U("uCol"), c); gl.bindVertexArray(m.a); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0); };
       var pal = [].concat(LC.hair, LC.skin, k.top_, k.bot, k.shin, k.foot, LC.ball, LC.stool);
       gl.disable(gl.BLEND); put(M.body, 0, pal);

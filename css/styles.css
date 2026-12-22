@@ -81,6 +81,7 @@ img{display:block;max-width:100%}
 .hero .view{height:min(66vh,620px)}
 .hero .dial{width:min(100%,460px);margin-inline:auto}
 .hero .cap{width:min(100%,460px);margin-inline:auto}
+.hero .stage>.txt{display:flex;width:fit-content;min-width:min(100%,460px);margin-inline:auto}
 
 .who li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 40px;align-items:center;padding-block:28px;border-top:1px solid var(--line)}
 .who li:last-child{border-bottom:1px solid var(--line)}

@@ -20,7 +20,7 @@
       spine: [0, 1, .16], nk: [0, 1, .1], look: [0, -.1, 1],
       aL: [.42, -.72, .6], fL: [-.45, -.42, 1], aR: [-.42, -.72, .6], fR: [.45, -.42, 1],
       tL: [.78, -.12, .8], sL: [-.55, -.1, .9], tR: [-.78, -.12, .8], sR: [.55, -.1, .9], oL: [.2, .75, .6], oR: [-.2, .75, .6],
-      ball: [0, 8, 19], br: 8, stool: 0, yaw: .5, vh: 60, vw: 60, ty: 21, tx: 0, tz: 0, rx: 27,
+      ball: [0, 9.2, 19], br: 9.2, stool: 0, yaw: .5, vh: 60, vw: 60, ty: 21, tx: 0, tz: 0, rx: 27,
       top: "#D3E1E5", bot: "#D3E1E5", shin: "#D3E1E5", foot: "#EBDDCE" },
     { /* 1 year: standing, one hand on a stool, waving */
       H: 75, hr: 9.2, jaw: .38, neck: 0.4, sp: 23, sw: 7, hw: 4.6, ua: 9.8, fa: 8.8, th: 12, sh: 12, ft: 6,
@@ -210,7 +210,7 @@ void main(){
   function capsules(fine) { // one rounded tube per shape; the vertex shader fits it to the body
     var V = [], I = [], base = 0;
     for (var g = 0; g < 7; g++) for (var i = GROUPS[g][0]; i < GROUPS[g][1]; i++) {
-      var big = i === 0 || i === 1 || i === 4 || i === 27 || g === 2 && i < 17, sg = Math.round((big ? 36 : 20) * fine), hm = Math.round((big ? 11 : 6) * fine), md = i === 27 ? 1 : Math.round((big ? 8 : 9) * fine);
+      var head = i === 0 || i === 4, big = head || i === 1 || i === 27 || g === 2 && i < 17, sg = Math.round((head ? 72 : big ? 36 : 20) * fine), hm = Math.round((head ? 26 : big ? 11 : 6) * fine), md = i === 27 ? 1 : Math.round((big ? 8 : 9) * fine);
       var rows = [];
       for (var a = 0; a <= hm; a++) rows.push([-Math.cos(a / hm * Math.PI / 2), 0]);
       for (a = 1; a < md; a++) rows.push([0, a / md]);
@@ -295,7 +295,7 @@ void main(){
       // clip = projection * view, with view z = -(f . p) + f . E
       gl.uniformMatrix4fv(U("uM"), false, [sx * r[0], sY * u[0], -A1 * f[0], f[0], sx * r[1], sY * u[1], -A1 * f[1], f[1], sx * r[2], sY * u[2], -A1 * f[2], f[2], sx * er, sY * eu, A1 * ef + B1, -ef]);
       gl.uniform4fv(U("A"), AA); gl.uniform4fv(U("D"), DD); gl.uniform2fv(U("E"), EE); gl.uniform1fv(U("K"), k.K);
-      gl.uniform4f(U("uStool"), -.27, .1, .1, .31 * k.stool); gl.uniform4f(U("uBoard"), k.rx / 100, -.12, 0, 0);
+      gl.uniform4f(U("uStool"), -.27, .1, .1, .35 * k.stool); gl.uniform4f(U("uBoard"), k.rx / 100, -.12, 0, 0);
       gl.uniform3fv(U("uL"), L); gl.uniform3fv(U("uEye"), E); gl.uniform3fv(U("uHair"), LC.hair); gl.uniform3fv(U("uBall"), LC.ball);
       gl.uniform3fv(U("uHC"), k.headC); gl.uniform3fv(U("uHR"), k.R); gl.uniform3fv(U("uHU"), k.U); gl.uniform3fv(U("uHF"), k.F); gl.uniform1f(U("uHr"), k.hr / 100);
       gl.uniform2f(U("uMark"), k.H / 100, Math.max(0, Math.min(1, cur - 1.2)));
